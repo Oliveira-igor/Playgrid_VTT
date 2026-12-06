@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste Socket.io</title>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+  <h1>Teste de Roll Dice</h1>
+  <button onclick="rollDice()">Rolar Dado</button>
+  <p id="resultado"></p>
+
+  <script>
+  const socket = io("http://localhost:3000");
+
+  function rollDice() {
+    // envia objeto com sides
+    socket.emit("rollDice", { sides: 6 });
+  }
+
+  socket.on("rollDice", (msg) => {
+    document.getElementById("resultado").innerText = msg;
+  });
+</script>
+</body>
+</html>
