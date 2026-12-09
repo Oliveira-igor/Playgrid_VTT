@@ -1,13 +1,26 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { HydratedDocument } from 'mongoose';
 
-@Entity()
+export type UserDocument = HydratedDocument<User>;
+
+@Schema({
+  timestamps: true,
+  toJSON: {
+    virtuals: true,
+    versionKey: false,
+    transform: (_document, result) => {
+      const serialized = result as typeof result & { password?: string };
+      delete serialized.password;
+      return serialized;
+    },
+  },
+})
 export class User {
-  @PrimaryGeneratedColumn()
-  id!: number;
-
-  @Column({ unique: true })
+  @Prop({ required: true, unique: true, trim: true })
   username!: string;
 
-  @Column()
+  @Prop({ required: true, select: false })
   password!: string;
 }
+
+export const UserSchema = SchemaFactory.createForClass(User);

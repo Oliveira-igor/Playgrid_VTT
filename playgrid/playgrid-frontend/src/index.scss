@@ -1,0 +1,59 @@
+@use './styles/tokens' as tokens;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: tokens.$text;
+  background: #101116;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --surface: #{tokens.$surface};
+  --surface-raised: #{tokens.$surface-raised};
+  --line: #{tokens.$line};
+  --muted: #{tokens.$muted};
+  --text: #{tokens.$text};
+  --accent: #{tokens.$accent};
+  --accent-bright: #{tokens.$accent-bright};
+  --red: #{tokens.$red};
+  --blue: #{tokens.$blue};
+  --purple: #{tokens.$purple};
+  --green: #{tokens.$green};
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #101116;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  @include tokens.focus-ring;
+}
+
+::selection {
+  color: #141414;
+  background: tokens.$accent-bright;
+}

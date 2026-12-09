@@ -1,46 +1,97 @@
-# Getting Started with Create React App
+# Playgrid frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React, TypeScript, Vite, and Sass frontend for Playgrid.
 
-## Available Scripts
+## Development
 
-In the project directory, you can run:
+```bash
+npm install
+npm run dev
+```
 
-### `npm start`
+Vite prints the local URL after the development server starts.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Set `VITE_API_URL` to the backend origin when it is not `http://localhost:3000`.
+Set `VITE_SOCKET_URL` to the same origin when Socket.IO should use a different
+address. See `.env.example` for local defaults.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+The landing page's GM/PLAYER choices only preserve onboarding intent; both
+choices register and authenticate the same `User` account.
 
-### `npm test`
+## Campaigns, maps, and uploads
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Open a campaign at `/campaigns/:campaignId` to view its maps. A GM can add a
+map by selecting an image, previewing it, and saving its dimensions and grid
+size. The map is saved with the upload URL returned by the backend. The first
+campaign wizard has separate name, description, and review/create steps, then
+generates an invite and opens the campaign panel.
 
-### `npm run build`
+On the map page (`/campaigns/:campaignId/maps/:mapId`), GMs can upload and
+create tokens, drag tokens to move them, and delete the selected token. Players
+can view the map, use the dice roller, and participate in the chat. The map and
+token renderers continue to resolve bundled assets as well as absolute upload
+URLs.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Upload limits are enforced by both the UI and backend: maps up to 15 MB and
+tokens up to 5 MB, PNG/JPG/WEBP only.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Character sheets
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Open `/characters` to create, edit, or delete your own sheets. A character
+includes core attributes, HP, AC, notes, and a token image uploaded through the
+existing token-upload endpoint or selected from the bundled token library.
+In a campaign, players choose one of their
+characters; GMs can view assigned sheets without editing them. The selected
+character name is shown in chat and on dice-roll chat entries. A GM can create
+a map token from an assigned character's default token image.
 
-### `npm run eject`
+## GM and player onboarding
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Create one account with `/register` and sign in at `/`. A user's role is
+specific to each campaign, not the account:
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- To GM, create a campaign from the dashboard. The creator is automatically
+  added as that campaign's GM and can generate, copy, and revoke its invite.
+- To play, open `/invite/:code` or paste an invite code on the dashboard. After
+  signing in and accepting, the account joins as a PLAYER. Select an existing
+  character in the campaign or create a sheet and choose a bundled or uploaded
+  token image. Creating a sheet from the campaign automatically assigns it and
+  returns to the campaign.
+- GMs can view player sheets. A player can move only the token attached to
+  their character selected in that campaign.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Chat and dice
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+The map-side chat loads the latest 100 persisted campaign messages and
+reconnects through the existing authenticated Socket.IO connection. New
+messages use `sendMessage` and arrive as `messageReceived`. Live `diceRolled`
+events appear as chat entries without creating duplicate chat records.
 
-## Learn More
+## Battle assets
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Bundled visual assets live in `src/assets`:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- `maps/`: map backgrounds.
+- `grids/`: the reusable `square-grid.svg` overlay. Adjust its SVG stroke to
+  change the line style; cell size and opacity are controlled in the map view.
+- `tokens/`: PNG token artwork. A token `imageUrl` can be a path containing
+  `assets/tokens/<relative-file-path>` or a unique bundled filename.
+- `dice/color1/`: die artwork used by the floating roller. Add a new die image
+  here and register its import in `src/components/dice/diceAssets.ts`.
+
+The bundled dice set has compatible d4, d6, d8, d10, d12, and d20 artwork.
+There is no d100 control until dedicated d100 artwork is available.
+
+## Build
+
+```bash
+npm run build
+npm run preview
+```
+
+For Firebase Hosting, set `VITE_API_URL` and `VITE_SOCKET_URL` at build time,
+then configure a single-page-app rewrite to `index.html`. See the backend
+README for the Render Persistent Disk and MongoDB Atlas deployment checklist.
+The production checklist and full multi-user deployment guide are in
+[`../DEPLOYMENT.md`](../DEPLOYMENT.md); `firebase.json` already configures the
+SPA rewrite for nested routes.

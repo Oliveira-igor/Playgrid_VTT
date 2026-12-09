@@ -1,0 +1,55 @@
+.battle-map-stage {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  align-content: center;
+  justify-items: center;
+  overflow: auto;
+  padding: clamp(14px, 3vw, 36px);
+  background-color: #111217;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-position: center;
+  background-size: 18px 18px;
+}
+
+.battle-map-surface {
+  position: relative;
+  width: min(100%, 1600px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 8px;
+  background: #191a20;
+  box-shadow: 0 18px 70px rgba(0, 0, 0, 0.48);
+}
+
+.battle-map-image {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+}
+
+.battle-map-image-error {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #a4a4ae;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .battle-map-stage {
+    align-content: start;
+    justify-items: start;
+    padding: 12px;
+  }
+
+  .battle-map-surface {
+    width: max(100%, 560px);
+  }
+}

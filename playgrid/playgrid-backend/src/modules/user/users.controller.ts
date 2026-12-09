@@ -12,7 +12,7 @@ export class UsersController {
   }
 
   @Post()
-  create(@Body() user: Partial<User>): Promise<User> {
+  create(@Body() user: Pick<User, 'username' | 'password'>): Promise<User> {
     return this.usersService.create(user);
   }
 }

@@ -1,4 +1,4 @@
 export interface JwtPayload {
-  sub: number; // normalmente o ID do usuário
+  sub: string;
   username: string; // nome do usuário
 }

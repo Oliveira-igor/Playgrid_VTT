@@ -17,25 +17,28 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "test:e2e:onboarding": "node ../scripts/onboarding-e2e.mjs",
+    "check:production": "node ../scripts/validate-production-config.mjs --scope backend --env ../.env.production"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
+    "@nestjs/config": "^12.1.1",
     "@nestjs/core": "^11.0.1",
     "@nestjs/jwt": "^11.0.2",
+    "@nestjs/mongoose": "^11.0.4",
     "@nestjs/passport": "^11.0.5",
     "@nestjs/platform-express": "^11.0.1",
     "@nestjs/platform-socket.io": "^11.1.27",
-    "@nestjs/typeorm": "^11.0.3",
     "@nestjs/websockets": "^11.1.27",
     "bcrypt": "^6.0.0",
+    "mongoose": "^8.24.12",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
-    "pg": "^8.22.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "socket.io-client": "^4.8.3",
-    "typeorm": "^1.0.0"
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.3"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",
@@ -63,6 +66,19 @@
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.20.0"
+  },
+  "overrides": {
+    "brace-expansion@^1.1.7": "1.1.21",
+    "cross-spawn": "7.1.2",
+    "engine.io-client": {
+      "ws": "8.23.1"
+    },
+    "glob": "14.0.6",
+    "handlebars": "4.7.10",
+    "proxy-addr": "2.0.8",
+    "test-exclude": {
+      "minimatch": "11.0.11"
+    }
   },
   "jest": {
     "moduleFileExtensions": [

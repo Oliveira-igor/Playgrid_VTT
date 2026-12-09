@@ -1,0 +1,140 @@
+.dice-roll-shield {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 9, 13, 0.58);
+  backdrop-filter: blur(3px);
+  pointer-events: none;
+
+  &.is-animating {
+    pointer-events: auto;
+  }
+}
+
+.dice-animation {
+  display: grid;
+  min-width: 190px;
+  justify-items: center;
+  gap: 5px;
+  padding: 18px 26px 15px;
+  border: 1px solid rgba(255, 210, 74, 0.3);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(114, 76, 158, 0.28), transparent 68%),
+    rgba(19, 20, 27, 0.94);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.58),
+    0 0 36px rgba(185, 118, 255, 0.18),
+    inset 0 0 24px rgba(255, 210, 74, 0.045);
+  animation: dice-panel-appear 260ms ease-out both;
+}
+
+.dice-animation-heading {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  color: #b7a4ce;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+
+  strong {
+    color: #ffd24a;
+    font-size: 8px;
+  }
+}
+
+.dice-animation-die {
+  display: grid;
+  min-height: 165px;
+  place-items: center;
+  filter: drop-shadow(0 13px 15px rgba(0, 0, 0, 0.6));
+
+  > img {
+    width: 154px;
+    height: 154px;
+    object-fit: contain;
+  }
+
+  .is-rolling & {
+    animation: dice-tumble 2.1s cubic-bezier(0.2, 0.72, 0.24, 1) both;
+    animation-delay: var(--animation-delay, 0ms);
+  }
+}
+
+.dice-animation-result {
+  color: #fff4d8;
+  font-family: 'Manrope', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow:
+    0 0 22px rgba(255, 210, 74, 0.55),
+    0 3px 14px rgba(0, 0, 0, 0.65);
+}
+
+.dice-animation-breakdown {
+  margin: 3px 0 0;
+  color: #aaa3b5;
+  font-size: 10px;
+}
+
+@keyframes dice-tumble {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -95px, 0) rotate(-240deg) scale(0.45);
+  }
+
+  19% {
+    opacity: 1;
+    transform: translate3d(0, 12px, 0) rotate(170deg) scale(1.12);
+  }
+
+  34% {
+    transform: translate3d(0, -37px, 0) rotate(310deg) scale(0.94);
+  }
+
+  49% {
+    transform: translate3d(0, 4px, 0) rotate(465deg) scale(1.04);
+  }
+
+  62% {
+    transform: translate3d(0, -15px, 0) rotate(580deg) scale(0.98);
+  }
+
+  74% {
+    transform: translate3d(0, 2px, 0) rotate(675deg) scale(1);
+  }
+
+  84% {
+    transform: translate3d(0, -5px, 0) rotate(710deg) scale(1.015);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(720deg) scale(1);
+  }
+}
+
+@keyframes dice-panel-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dice-animation,
+  .dice-animation-die {
+    animation-duration: 1ms !important;
+  }
+}

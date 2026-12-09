@@ -1,25 +1,32 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import * as bcrypt from 'bcrypt';
 import { User } from './user.entity';
+import { UserDocument } from './user.entity';
 
 @Injectable()
 export class UsersService {
   constructor(
-    @InjectRepository(User)
-    private usersRepository: Repository<User>,
+    @InjectModel(User.name) private readonly userModel: Model<User>,
   ) {}
 
-  async findAll(): Promise<User[]> {
-    return await this.usersRepository.find();
+  findAll(): Promise<UserDocument[]> {
+    return this.userModel.find().exec();
   }
 
-  async create(user: Partial<User>): Promise<User> {
-    const newUser = this.usersRepository.create(user);
-    return await this.usersRepository.save(newUser);
+  async create(
+    user: Pick<User, 'username' | 'password'>,
+  ): Promise<UserDocument> {
+    const password = await bcrypt.hash(user.password, 10);
+    return new this.userModel({ ...user, password }).save();
   }
 
-  async findByUsername(username: string): Promise<User | null> {
-    return await this.usersRepository.findOneBy({ username });
+  findByUsername(username: string): Promise<UserDocument | null> {
+    return this.userModel.findOne({ username }).select('+password').exec();
+  }
+
+  findById(id: string): Promise<UserDocument | null> {
+    return this.userModel.findById(id).exec();
   }
 }

@@ -1,13 +1,26 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
+import { MongooseModule } from '@nestjs/mongoose';
+import { CampaignsModule } from '../campaigns/campaigns.module';
+import { Token, TokenSchema } from '../tokens/schemas/token.schema';
+import {
+  CampaignCharacter,
+  CampaignCharacterSchema,
+} from './campaign-character.schema';
+import { Character, CharacterSchema } from './character.schema';
 import { CharactersService } from './characters.service';
 import { CharactersController } from './characters.controller';
-import { Character } from './character.entity';
-import { EventsGateway } from '../../events/events.gateway';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Character])],
+  imports: [
+    CampaignsModule,
+    MongooseModule.forFeature([
+      { name: Character.name, schema: CharacterSchema },
+      { name: CampaignCharacter.name, schema: CampaignCharacterSchema },
+      { name: Token.name, schema: TokenSchema },
+    ]),
+  ],
   controllers: [CharactersController],
-  providers: [CharactersService, EventsGateway],
+  providers: [CharactersService],
+  exports: [CharactersService],
 })
 export class CharactersModule {}

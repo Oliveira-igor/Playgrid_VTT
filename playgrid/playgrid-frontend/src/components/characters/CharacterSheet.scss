@@ -1,0 +1,125 @@
+.character-sheet-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(7 9 15 / 78%);
+  backdrop-filter: blur(8px);
+}
+
+.character-sheet {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: min(92vh, 900px);
+  overflow: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid rgb(198 169 111 / 22%);
+  border-radius: 20px;
+  background: #15171e;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 45%);
+}
+
+.character-sheet h2 {
+  margin: 0.35rem 0 1.5rem;
+  color: #f4f0e9;
+  font-family: Georgia, serif;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+}
+
+.character-sheet-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border: 0;
+  background: transparent;
+  color: #c9c4ba;
+  cursor: pointer;
+  font-size: 1.75rem;
+}
+
+.character-sheet-form,
+.character-form-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.character-sheet-form label {
+  display: grid;
+  gap: 0.4rem;
+  color: #c8c3b9;
+  font-size: 0.85rem;
+}
+
+.character-sheet-form input,
+.character-sheet-form textarea,
+.character-sheet-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #343741;
+  border-radius: 9px;
+  outline: none;
+  background: #101218;
+  color: #f3efe8;
+  font: inherit;
+}
+
+.character-sheet-form input:focus,
+.character-sheet-form textarea:focus,
+.character-sheet-form select:focus {
+  border-color: #c6a96f;
+}
+
+.character-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.character-abilities {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #343741;
+  border-radius: 12px;
+}
+
+.character-abilities legend {
+  padding: 0 0.5rem;
+  color: #c6a96f;
+  font-size: 0.85rem;
+}
+
+.character-token-preview {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border: 1px solid #c6a96f;
+  border-radius: 50%;
+}
+
+.character-form-error {
+  margin: 0;
+  color: #ff9a91;
+  font-size: 0.85rem;
+}
+
+.character-sheet-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+@media (max-width: 520px) {
+  .character-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .character-sheet-actions {
+    flex-direction: column-reverse;
+  }
+
+  .character-sheet-actions button {
+    width: 100%;
+  }
+}

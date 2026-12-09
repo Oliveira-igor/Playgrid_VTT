@@ -1,0 +1,97 @@
+.battle-token {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: max(28px, var(--token-size));
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transform: rotate(var(--token-rotation, 0deg));
+  transform-origin: center;
+  transition:
+    left 220ms ease,
+    top 220ms ease,
+    width 180ms ease,
+    transform 220ms ease,
+    filter 180ms ease;
+
+  &.is-draggable {
+    cursor: grab;
+    touch-action: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.72));
+    pointer-events: none;
+    user-select: none;
+  }
+
+  &:hover,
+  &.is-selected {
+    z-index: 3;
+    filter: drop-shadow(0 0 8px rgba(255, 210, 74, 0.8));
+    transform: rotate(var(--token-rotation, 0deg)) scale(1.09);
+  }
+
+  &.is-selected {
+    border-color: #ffd24a;
+    box-shadow: 0 0 0 3px rgba(255, 210, 74, 0.28);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.battle-token-fallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border: 2px solid rgba(255, 210, 74, 0.9);
+  border-radius: 50%;
+  background: #23242b;
+  color: #ffd24a;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.battle-token-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: 180px;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  background: rgba(17, 18, 23, 0.94);
+  color: #f2efe9;
+  font-size: 10px;
+  opacity: 0;
+  pointer-events: none;
+  text-overflow: ellipsis;
+  transform: translate(-50%, 3px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+  white-space: nowrap;
+}
+
+.battle-token:hover .battle-token-tooltip,
+.battle-token:focus-visible .battle-token-tooltip,
+.battle-token.is-selected .battle-token-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

@@ -1,0 +1,25 @@
+$surface: #17181f;
+$surface-raised: #1d1e26;
+$line: rgba(235, 231, 220, 0.1);
+$muted: #898992;
+$text: #f0eee9;
+$accent: #e9aa1d;
+$accent-bright: #ffd24a;
+$red: #d52d4c;
+$blue: #279fe0;
+$purple: #62378f;
+$green: #84be9d;
+
+$tablet-breakpoint: 1050px;
+$mobile-breakpoint: 760px;
+
+@mixin focus-ring {
+  outline: 2px solid $accent-bright;
+  outline-offset: 3px;
+}
+
+@mixin panel-surface($background: $surface, $radius: 8px) {
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: $background;
+}
